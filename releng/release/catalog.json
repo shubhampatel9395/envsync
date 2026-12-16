@@ -1,1 +1,10 @@
-{"releases": []}
+{
+  "releases": [
+    {
+      "version": "1.0.0",
+      "commit": "bdca90c0a1888c8c84e7d9d7443810ebb014ac74",
+      "sha256": "77a8d4db91b9097248db358191b6fffb07d29af7a6a0a2f351c56c1e374598dc",
+      "active": true
+    }
+  ]
+}
