@@ -1,0 +1,57 @@
+
+# Maven and Tycho
+**/target/
+.m2/
+effective-pom.xml
+*.log
+
+# Legacy Gradle
+.gradle/
+**/build/
+
+# Java
+*.class
+hs_err_pid*
+replay_pid*
+
+# Eclipse and STS local files
+**/bin/
+.pde-local/
+**/.settings/org.eclipse.buildship.core.prefs
+*.launch
+.metadata/
+.recommenders/
+.apt_generated/
+.apt_generated_tests/
+
+# Local IDE settings
+.idea/
+*.iml
+
+# VS Code
+.vscode/
+
+# Environment files and secrets
+.env
+.env.*
+!.env.example
+
+# Operating system
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Python release tooling
+__pycache__/
+*.pyc
+
+# Local STS reports, logs, screenshots and Word lock files
+/test-result/
+
+# Temporary files
+*.tmp
+*.bak
+*.swp
+
+# Local development tools
+.codex/

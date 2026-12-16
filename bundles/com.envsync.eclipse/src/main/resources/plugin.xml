@@ -1,0 +1,272 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?eclipse version="3.4"?>
+<plugin>
+
+	<!-- Java and Spring Boot launch integration -->
+	<extension point="org.eclipse.debug.core.launchDelegates">
+
+		<!-- Standard Java Application -->
+		<launchDelegate
+			id="com.envsync.eclipse.launch.java"
+			type="org.eclipse.jdt.launching.localJavaApplication"
+			delegate="com.envsync.eclipse.launch.EnvSyncJavaLaunchDelegate"
+			modes="run,debug"
+			name="EnvSync Java">
+
+		</launchDelegate>
+
+		<!-- Spring Boot Application -->
+		<launchDelegate
+			id="com.envsync.eclipse.launch.springBoot"
+			type="org.springframework.ide.eclipse.boot.launch"
+			delegate="com.envsync.eclipse.launch.EnvSyncSpringBootLaunchDelegate"
+			modes="run,debug"
+			name="EnvSync Spring Boot">
+
+		</launchDelegate>
+
+	</extension>
+
+	<!-- The Spring tab is used only when Spring Tools supplies its group. -->
+	<extension point="org.eclipse.debug.ui.launchConfigurationTabs">
+		<launchConfigurationTab
+			class="com.envsync.eclipse.ui.EnvSyncLaunchTab"
+			id="com.envsync.eclipse.envSyncTab"
+			group="org.eclipse.jdt.debug.ui.launchConfigurationTabGroup.localJavaApplication"
+			name="EnvSync" />
+		<launchConfigurationTab
+			class="com.envsync.eclipse.ui.EnvSyncLaunchTab"
+			id="com.envsync.eclipse.bootEnvSyncTab"
+			group="org.springframework.ide.eclipse.boot.launch.LaunchConfigurationTabGroup"
+			name="EnvSync" />
+	</extension>
+
+	<!-- ===================================================================== -->
+	<!-- Project Property Page - Env Variables Editor                         -->
+	<!-- ===================================================================== -->
+	<extension point="org.eclipse.ui.propertyPages">
+		<page
+			class="com.envsync.eclipse.ui.EnvSyncPropertyPage"
+			id="com.envsync.eclipse.envSyncPropertyPage"
+			name="EnvSync"
+			enabled="true">
+			<enabledWhen>
+				<instanceof value="org.eclipse.core.resources.IProject" />
+			</enabledWhen>
+		</page>
+	</extension>
+
+	<!-- ===================================================================== -->
+	<!-- Toolbar Contribution - Profile Selector                              -->
+	<!-- ===================================================================== -->
+
+	<!-- EnvSync native profile dropdown -->
+	<extension point="org.eclipse.ui.menus">
+
+		<menuContribution
+			locationURI="toolbar:org.eclipse.ui.main.toolbar?after=additions">
+
+			<toolbar id="com.envsync.eclipse.profileToolbar">
+
+				<command
+					id="com.envsync.eclipse.profileSelector"
+					commandId="com.envsync.eclipse.commands.selectProfile"
+					label="EnvSync"
+					tooltip="Select EnvSync Profile"
+					style="pulldown"
+					mode="FORCE_TEXT" />
+
+			</toolbar>
+
+		</menuContribution>
+
+		<menuContribution
+			locationURI="menu:com.envsync.eclipse.profileSelector">
+
+			<dynamic
+				id="com.envsync.eclipse.dynamicProfiles"
+				class="com.envsync.eclipse.ui.ProfileMenuContribution" />
+
+		</menuContribution>
+
+	</extension>
+
+
+	<!-- ===================================================================== -->
+	<!-- Context Menu - Project Explorer                                      -->
+	<!-- ===================================================================== -->
+
+	<extension point="org.eclipse.ui.menus">
+
+		<!-- Project Explorer -->
+		<menuContribution
+			locationURI="popup:org.eclipse.ui.navigator.ProjectExplorer#PopupMenu?after=additions">
+
+			<menu
+				id="com.envsync.eclipse.projectMenu"
+				label="EnvSync">
+
+				<visibleWhen checkEnabled="false">
+					<with variable="selection">
+						<count value="1" />
+						<iterate ifEmpty="false">
+							<adapt type="org.eclipse.core.resources.IProject" />
+						</iterate>
+					</with>
+				</visibleWhen>
+
+				<command commandId="com.envsync.eclipse.commands.environmentManager"
+					label="Environment Manager..." />
+				<menu id="com.envsync.eclipse.project.open" label="Open Environment File">
+					<dynamic id="com.envsync.eclipse.project.files" class="com.envsync.eclipse.ui.EnvironmentFileMenu" />
+				</menu>
+				<command commandId="com.envsync.eclipse.commands.createEnv"
+					label="Create Environment File..." />
+				<menu id="com.envsync.eclipse.project.profile" label="Active Profile">
+					<dynamic id="com.envsync.eclipse.project.profiles"
+						class="com.envsync.eclipse.ui.ProfileMenuContribution$ProjectMenu" />
+				</menu>
+				<command commandId="com.envsync.eclipse.commands.reloadEnv"
+					label="Reload Environment Files" />
+			</menu>
+		</menuContribution>
+
+		<!-- Java Package Explorer -->
+		<menuContribution
+			locationURI="popup:org.eclipse.jdt.ui.PackageExplorer?after=additions">
+
+			<menu
+				id="com.envsync.eclipse.packageMenu"
+				label="EnvSync">
+
+				<visibleWhen checkEnabled="false">
+					<with variable="selection">
+						<count value="1" />
+						<iterate ifEmpty="false">
+							<adapt type="org.eclipse.core.resources.IProject" />
+						</iterate>
+					</with>
+				</visibleWhen>
+
+				<command commandId="com.envsync.eclipse.commands.environmentManager"
+					label="Environment Manager..." />
+				<menu id="com.envsync.eclipse.package.open" label="Open Environment File">
+					<dynamic id="com.envsync.eclipse.package.files" class="com.envsync.eclipse.ui.EnvironmentFileMenu" />
+				</menu>
+				<command commandId="com.envsync.eclipse.commands.createEnv"
+					label="Create Environment File..." />
+				<menu id="com.envsync.eclipse.package.profile" label="Active Profile">
+					<dynamic id="com.envsync.eclipse.package.profiles"
+						class="com.envsync.eclipse.ui.ProfileMenuContribution$ProjectMenu" />
+				</menu>
+				<command commandId="com.envsync.eclipse.commands.reloadEnv"
+					label="Reload Environment Files" />
+			</menu>
+		</menuContribution>
+
+	</extension>
+
+
+	<!-- ===================================================================== -->
+	<!-- Commands                                                              -->
+	<!-- ===================================================================== -->
+	<extension point="org.eclipse.ui.commands">
+		<command id="com.envsync.eclipse.commands.environmentManager"
+			name="Environment Manager" description="Inspect project environment values and edit their sources" />
+		<command
+			id="com.envsync.eclipse.commands.reloadEnv"
+			name="Reload Environment Files"
+			description="Refresh project resources before the next launch">
+		</command>
+		<command
+			id="com.envsync.eclipse.commands.createEnv"
+			name="Create Environment File"
+			description="Create a base, local or profile-specific environment file">
+		</command>
+		<command
+			id="com.envsync.eclipse.commands.openEnv"
+			name="Open .env File"
+			description="Open the .env file in the default editor">
+		</command>
+		<command
+			id="com.envsync.eclipse.commands.selectProfile"
+			name="Select EnvSync Profile"
+			description="Select the active environment profile" />
+	</extension>
+
+	<!-- ===================================================================== -->
+	<!-- Handlers                                                              -->
+	<!-- ===================================================================== -->
+
+	<extension point="org.eclipse.ui.handlers">
+		<handler class="com.envsync.eclipse.handlers.EnvironmentManagerHandler"
+			commandId="com.envsync.eclipse.commands.environmentManager" />
+
+		<handler
+			class="com.envsync.eclipse.handlers.ReloadEnvHandler"
+			commandId="com.envsync.eclipse.commands.reloadEnv">
+
+			<enabledWhen>
+				<with variable="selection">
+					<iterate ifEmpty="false">
+						<adapt type="org.eclipse.core.resources.IProject" />
+					</iterate>
+				</with>
+			</enabledWhen>
+
+		</handler>
+
+		<handler
+			class="com.envsync.eclipse.handlers.CreateEnvHandler"
+			commandId="com.envsync.eclipse.commands.createEnv">
+
+			<enabledWhen>
+				<with variable="selection">
+					<iterate ifEmpty="false">
+						<adapt type="org.eclipse.core.resources.IProject" />
+					</iterate>
+				</with>
+			</enabledWhen>
+
+		</handler>
+
+		<handler
+			class="com.envsync.eclipse.handlers.OpenEnvHandler"
+			commandId="com.envsync.eclipse.commands.openEnv">
+
+			<enabledWhen>
+				<with variable="selection">
+					<iterate ifEmpty="false">
+						<adapt type="org.eclipse.core.resources.IProject" />
+					</iterate>
+				</with>
+			</enabledWhen>
+
+		</handler>
+
+
+		<handler
+			class="com.envsync.eclipse.handlers.SelectProfileHandler"
+			commandId="com.envsync.eclipse.commands.selectProfile" />
+
+	</extension>
+
+
+	<!-- ===================================================================== -->
+	<!-- Startup - Initialize profile toolbar                                -->
+	<!-- ===================================================================== -->
+	<extension point="org.eclipse.ui.startup">
+		<startup class="com.envsync.eclipse.Activator$EarlyStartup">
+		</startup>
+	</extension>
+
+	<!-- ===================================================================== -->
+	<!-- Preferences - Store active profile per project                       -->
+	<!-- ===================================================================== -->
+	<extension point="org.eclipse.core.runtime.preferences">
+		<initializer
+			class="com.envsync.eclipse.preferences.PreferenceInitializer">
+		</initializer>
+	</extension>
+
+</plugin>

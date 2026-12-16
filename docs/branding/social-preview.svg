@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="640" viewBox="0 0 1280 640" role="img" aria-labelledby="title">
+<title id="title">EnvSync | Pick a profile. Run your project.</title>
+<defs>
+<linearGradient id="bg" x2="1" y2=".3">
+<stop stop-color="#0C1E31"/><stop offset=".6" stop-color="#102B42"/><stop offset="1" stop-color="#0D434C"/>
+</linearGradient>
+<pattern id="dots" width="25" height="25" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.4" fill="#7CDDCB" opacity=".25"/></pattern>
+</defs>
+<rect width="1280" height="640" fill="url(#bg)"/><rect x="725" width="555" height="640" fill="url(#dots)"/><g transform="translate(0 320)"><g transform="translate(63 -126) scale(1.36)"><g fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="10">
+  <path stroke="#58E2C3" d="M19 26H81L68 13"/>
+  <path stroke="#F4FAFF" d="M19 50H51"/>
+  <path stroke="#82BFFF" d="M81 74H19L32 87"/>
+</g>
+<circle cx="74" cy="50" r="5.5" fill="#58E2C3"/></g><text x="220" y="-20" fill="#F5FAFF" font-size="116" font-family="Segoe UI, Arial, sans-serif" font-weight="700" letter-spacing="-5">EnvSync</text><text x="82" y="77" fill="#F5FAFF" font-size="43" font-family="Segoe UI, Arial, sans-serif" font-weight="600" letter-spacing="-1">Pick a profile. Run your project.</text><text x="84" y="147" fill="#58E2C3" font-size="30" font-family="Segoe UI, Arial, sans-serif" font-weight="500" letter-spacing="0">Eclipse  /  Spring Tool Suite</text></g><g transform="translate(975 320) scale(1.15)">
+<g fill="none" stroke="#6C99AC" stroke-width="3">
+<path d="M-47 -108H-6Q20 -108 20 -82V-27Q20 0 51 0"/>
+<path d="M-47 108H-6Q20 108 20 82V27Q20 0 51 0"/>
+</g>
+<path d="M-24 0H101" stroke="#58E2C3" stroke-width="5"/>
+<circle cx="20" r="8" fill="#58E2C3"/>
+<circle cx="125" r="77" fill="#58E2C3" opacity=".08"/>
+<circle cx="125" r="61" fill="#103548" stroke="#58E2C3" stroke-width="2"/>
+<circle cx="125" r="49" fill="#58E2C3"/>
+<path d="M115 -22Q110 -25 110 -19V19Q110 25 115 22L146 3Q151 0 146 -3Z" fill="#0C2537"/><rect x="-224" y="-144" width="180" height="72" rx="15" fill="#112D42" stroke="#467285" stroke-width="2"/><text x="-202" y="-99" fill="#B6CBDB" font-size="28" font-family="Consolas, monospace" font-weight="600" letter-spacing="0">.env</text><rect x="-201" y="-36" width="180" height="72" rx="15" fill="#133E47" stroke="#58E2C3" stroke-width="3"/><text x="-179" y="9" fill="#58E2C3" font-size="28" font-family="Consolas, monospace" font-weight="600" letter-spacing="0">.env.dev</text><rect x="-224" y="72" width="180" height="72" rx="15" fill="#112D42" stroke="#467285" stroke-width="2"/><text x="-202" y="117" fill="#B6CBDB" font-size="28" font-family="Consolas, monospace" font-weight="600" letter-spacing="0">.env.qa</text></g>
+</svg>

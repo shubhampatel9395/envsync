@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<site>
+
+    <category-def name="EnvSync" label="EnvSync for Eclipse">
+        <description>
+            Automatic .env file management for Eclipse and Spring Tool Suite.
+            Automatically loads environment variables from .env files into launch configurations.
+        </description>
+    </category-def>
+
+    <!--<feature
+          url="features/com.envsync.feature_1.0.0.qualifier.jar"
+          id="com.envsync.feature"
+          version="1.0.0.qualifier">
+
+        <category name="EnvSync"/>
+
+    </feature>-->
+ <iu id="com.envsync.feature.feature.group">
+        <category name="EnvSync"/>
+    </iu>
+
+</site>

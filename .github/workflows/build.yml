@@ -1,0 +1,77 @@
+name: Verify
+on:
+  push:
+    branches: ['**']
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+concurrency:
+  group: verify-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, windows-2022, macos-15]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 45
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+          cache-dependency-path: |
+            **/pom.xml
+            **/*.target
+            .mvn/wrapper/maven-wrapper.properties
+      - name: Initialize Maven Wrapper
+        shell: bash
+        timeout-minutes: 8
+        run: bash .github/scripts/init-maven.sh
+      - name: Build the reactor
+        run: |
+          if [[ "$RUNNER_OS" == Windows ]]; then ./mvnw.cmd -B -U -e clean verify
+          else ./mvnw -B -U -e clean verify
+          fi
+      - name: Check test suites and repository
+        run: |
+          python3 releng/release/links.py
+          python3 releng/release/check.py tests
+          version=$(python3 releng/release/check.py version)
+          python3 releng/release/p2.py package "$version-rc.1" "$GITHUB_SHA"
+          echo "VERSION=$version-rc.1" >> "$GITHUB_ENV"
+          python3 -m unittest discover -s releng/release -p 'test_*.py'
+      - name: Eclipse SDK provisioning and SWT tests under Xvfb
+        if: runner.os == 'Linux'
+        run: xvfb-run -a python3 releng/release/runtime.py "$VERSION"
+      - name: Eclipse SDK provisioning and SWT tests on Windows
+        if: runner.os == 'Windows'
+        run: python3 releng/release/runtime.py "$VERSION"
+      - name: Retain test results
+        if: always()
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: reports-${{ matrix.os }}
+          path: |
+            bundles/com.envsync.core/target/surefire-reports/TEST-*.xml
+            target/equinox-report.txt
+          retention-days: 7
+          if-no-files-found: warn
+      - name: Retain verification build
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: verification-${{ matrix.os }}
+          path: target/dist/
+          retention-days: 7
+          if-no-files-found: error

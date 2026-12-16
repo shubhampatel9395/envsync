@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <parent>
+        <groupId>com.envsync</groupId>
+        <artifactId>envsync-parent</artifactId>
+        <version>1.0.0-SNAPSHOT</version>
+        <relativePath>../../pom.xml</relativePath>
+    </parent>
+
+    <artifactId>com.envsync.target</artifactId>
+    <packaging>eclipse-target-definition</packaging>
+    <name>EnvSync Target Platform</name>
+    <description>Target platform definition for EnvSync Eclipse plugin build</description>
+
+    <build>
+        <plugins>
+            <plugin>
+                <groupId>org.eclipse.tycho</groupId>
+                <artifactId>target-platform-configuration</artifactId>
+                <version>${tycho.version}</version>
+                <configuration>
+                    <target>
+                        <artifact>
+                            <groupId>com.envsync</groupId>
+                            <artifactId>com.envsync.target</artifactId>
+                            <version>${project.version}</version>
+                        </artifact>
+                    </target>
+                    <environments>
+                        <environment>
+                            <os>win32</os>
+                            <ws>win32</ws>
+                            <arch>x86_64</arch>
+                        </environment>
+                        <environment>
+                            <os>linux</os>
+                            <ws>gtk</ws>
+                            <arch>x86_64</arch>
+                        </environment>
+                        <environment>
+                            <os>macosx</os>
+                            <ws>cocoa</ws>
+                            <arch>x86_64</arch>
+                        </environment>
+                        <environment>
+                            <os>macosx</os>
+                            <ws>cocoa</ws>
+                            <arch>aarch64</arch>
+                        </environment>
+                    </environments>
+                    <pomDependencies>consider</pomDependencies>
+                    <resolver>p2</resolver>
+                </configuration>
+            </plugin>
+        </plugins>
+    </build>
+
+    <!--<dependencies>
+         Eclipse Platform SDK 
+        <dependency>
+            <groupId>org.eclipse.platform</groupId>
+            <artifactId>org.eclipse.platform.sdk</artifactId>
+            <version>4.33.0</version>
+            <type>p2-installable-unit</type>
+        </dependency>
+
+         Eclipse JDT SDK 
+        <dependency>
+            <groupId>org.eclipse.jdt</groupId>
+            <artifactId>org.eclipse.jdt.sdk</artifactId>
+            <version>3.35.0</version>
+            <type>p2-installable-unit</type>
+        </dependency>
+
+         Eclipse PDE SDK 
+        <dependency>
+            <groupId>org.eclipse.pde</groupId>
+            <artifactId>org.eclipse.pde.sdk</artifactId>
+            <version>3.19.0</version>
+            <type>p2-installable-unit</type>
+        </dependency>
+
+         Eclipse Equinox SDK 
+        <dependency>
+            <groupId>org.eclipse.equinox</groupId>
+            <artifactId>org.eclipse.equinox.sdk</artifactId>
+            <version>3.28.0</version>
+            <type>p2-installable-unit</type>
+        </dependency>
+
+         Spring Tools 4 (for STS support) - optional 
+        <dependency>
+            <groupId>org.springsource.ide</groupId>
+            <artifactId>org.springsource.ide.feature</artifactId>
+            <version>4.25.0</version>
+            <type>p2-installable-unit</type>
+            <optional>true</optional>
+        </dependency>
+    </dependencies>-->
+</project>

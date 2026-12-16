@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>EnvSync for Eclipse - About</title>
+    <style>
+        body { font-family: system-ui, sans-serif; margin: 20px; line-height: 1.6; }
+        h1 { color: #2c3e50; }
+        .version { color: #7f8c8d; }
+        .license { margin-top: 20px; padding: 15px; background: #f8f9fa; border-radius: 4px; }
+        a { color: #3498db; }
+    </style>
+</head>
+<body>
+    <h1>EnvSync for Eclipse</h1>
+    <p class="version">Version 1.0.0</p>
+
+    <p>Automatic <code>.env</code> file management for Eclipse and Spring Tool Suite.</p>
+
+    <h2>Features</h2>
+    <ul>
+        <li>Runtime injection from <code>.env</code> files using EnvSync launchers</li>
+        <li>Profile-aware resolution (<code>.env.local</code> > <code>.env.{profile}</code> > <code>.env</code>)</li>
+        <li>Full variable interpolation: <code>${VAR}</code>, <code>${VAR:-default}</code>, <code>${VAR:+alt}</code>, <code>${VAR:?error}</code></li>
+        <li>Cycle detection for recursive variable references</li>
+        <li>Spring profile auto-detection from <code>spring.profiles.active</code></li>
+        <li>Launch configuration tab showing resolved variables</li>
+        <li>Toolbar for quick profile switching</li>
+        <li>Fresh resolution on each EnvSync launch</li>
+    </ul>
+
+    <h2>License</h2>
+    <div class="license">
+        <p>This project is licensed under the <strong>Eclipse Public License 2.0</strong>.</p>
+        <p><a href="https://www.eclipse.org/legal/epl-2.0/">https://www.eclipse.org/legal/epl-2.0/</a></p>
+    </div>
+
+    <h2>Source Code</h2>
+    <p><a href="https://github.com/shubhampatel9395/envsync">https://github.com/shubhampatel9395/envsync</a></p>
+
+    <h2>Third-Party Libraries</h2>
+    <p>This plugin includes no third-party libraries. The core library is pure Java with zero dependencies.</p>
+</body>
+</html>

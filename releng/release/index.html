@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EnvSync for Eclipse</title><meta name="description" content="Manage .env files and switch launch profiles in Eclipse and Spring Tool Suite.">
+<style>
+body{background:#102538;color:#eef5fa;font:1.12rem/1.65 system-ui;margin:0 auto;padding:7vh 6vw;max-width:51rem}
+img{max-width:80%;height:auto} h1{font-size:clamp(2.1rem,5vw,3.4rem);line-height:1.12;letter-spacing:-.035em}
+a,strong{color:#58e2c3}code{display:block;background:#19374f;padding:1rem;overflow-wrap:anywhere;border-left:4px solid #58e2c3}
+footer{border-top:1px solid #53697c;padding-top:1.5rem;margin-top:3rem}
+figure{margin:1.5rem 0 2rem}figure img{display:block;width:100%;max-width:100%;border-radius:.5rem}
+figcaption{margin-top:.65rem;color:#c3d8e5;font-size:1rem}
+</style></head>
+<body><header><img src="envsync.svg" alt="EnvSync" width="270"></header>
+<main><p><strong>@STATUS@</strong></p>
+<h1>Pick a profile. Run your project.</h1>
+<p>Manage .env files and switch launch profiles in Eclipse and Spring Tool Suite. Inspect each value and its source before you run or debug.</p>
+<h2>Install with Eclipse</h2>
+<p>Use Java 21 and a compatible Eclipse installation with JDT. When a stable version is available, open Help → Install New Software and paste this update site into Work with.</p>
+<code>https://shubhampatel9395.github.io/envsync/update/</code>
+<p>Choose EnvSync for Eclipse, check the publisher and trust information, then restart. Review saved launch entries before sharing a project. Values are visible.</p>
+<h2>Trace a value to its source</h2>
+<figure>
+<a href="environment-manager.png"><img src="environment-manager.png" width="982" height="842" loading="lazy" alt="Environment Manager shows the dev host overriding the base host and DEBUG overriding INFO."></a>
+<figcaption>In this Java project, .env.dev supplies the host for the URL defined in .env. The log level comes from .env.local. <a href="https://github.com/shubhampatel9395/envsync/blob/main/docs/screenshots/README.md">See all screenshots</a></figcaption>
+</figure>
+</main><footer><a href="https://github.com/shubhampatel9395/envsync">Source and documentation</a> ·
+<a href="https://github.com/shubhampatel9395/envsync/releases">Release archives</a> ·
+<a href="https://www.eclipse.org/legal/epl-2.0/">EPL-2.0</a></footer></body></html>
