@@ -1,14 +1,14 @@
 # EnvSync roadmap
 
-## First release
+## Available now
 
-The first release focuses on reliable environment resolution for Java launches,
-safe editing of project files and installation through an Eclipse update site.
-Before announcing availability, verify installation, upgrades and removal in
-clean Eclipse and Spring Tools installations. Check Spring Boot launches
-and Dashboard restarts separately.
+[EnvSync 1.0.0](CHANGELOG.md) is available through the [Eclipse update site and release ZIP](docs/installation.md). The release is unsigned. Manual checks covered plain Eclipse, Java launches in Spring Tool Suite and Spring Boot functionality.
 
-## After launch
+## Next steps
+
+Prepare the Eclipse Marketplace listing and verify installation through the Marketplace client after publication. Track Dashboard restarts and upgrades separately from fresh installations.
+
+## Maintenance
 
 Prioritize installation problems, compatibility reports and fixes that protect
 user files and credentials. Bulk export of launch variables is outside the
