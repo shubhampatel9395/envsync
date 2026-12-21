@@ -6,9 +6,13 @@ Manage `.env` files and switch launch profiles in Eclipse and Spring Tool Suite.
 
 Use Java 21 with Eclipse 2024-09 or later and JDT, or a compatible Spring Tool Suite installation. Spring Tools is optional for Java projects.
 
-1. Open **Help → Install New Software → Add**.
-2. Enter **EnvSync** and paste `https://shubhampatel9395.github.io/envsync/update/` into **Location**.
-3. Select **EnvSync for Eclipse**, review the installation details and restart when prompted.
+[![Drag to a running Eclipse IDE with Marketplace Client to install EnvSync](https://marketplace.eclipse.org/modules/custom/eclipsefdn/eclipsefdn_marketplace/images/btn-install.svg)](https://marketplace.eclipse.org/marketplace-client-intro?mpc_install=7589461)  [EnvSync on Eclipse Marketplace](https://marketplace.eclipse.org/content/envsync-eclipse)
+
+1. Open **Help → Eclipse Marketplace** and search for `EnvSync`.
+2. Choose **EnvSync for Eclipse** by Shubham Patel and click **Install**.
+3. Review the selected feature, license and trust prompts. Restart the IDE when prompted.
+
+If your IDE lacks Marketplace Client, use the [update site or ZIP](docs/installation.md#choose-a-source).
 
 **This release is unsigned.** Read the [installation and trust guide](docs/installation.md#review-trust-prompts) before accepting any prompts. You can also [download the release ZIP and checksum](https://github.com/shubhampatel9395/envsync/releases/tag/v1.0.0).
 

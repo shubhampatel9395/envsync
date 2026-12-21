@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-21 — Distribution
+
+EnvSync 1.0.0 is available through [Eclipse Marketplace](https://marketplace.eclipse.org/content/envsync-eclipse). The plug-in binaries and update site are unchanged.
+
 ## [1.0.0](https://github.com/shubhampatel9395/envsync/releases/tag/v1.0.0) — 2026-12-16 (UTC)
 
 - Project profile switching, automatic detection and fixed launch profiles.

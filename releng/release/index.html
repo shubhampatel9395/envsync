@@ -8,13 +8,19 @@ a,strong{color:#58e2c3}code{display:block;background:#19374f;padding:1rem;overfl
 footer{border-top:1px solid #53697c;padding-top:1.5rem;margin-top:3rem}
 figure{margin:1.5rem 0 2rem}figure img{display:block;width:100%;max-width:100%;border-radius:.5rem}
 figcaption{margin-top:.65rem;color:#c3d8e5;font-size:1rem}
+.market{display:flex;align-items:center;gap:1rem;flex-wrap:wrap}.market img{display:block;max-width:100%}
 </style></head>
 <body><header><img src="envsync.svg" alt="EnvSync" width="270"></header>
 <main><p><strong>@STATUS@</strong></p>
 <h1>Pick a profile. Run your project.</h1>
 <p>Manage .env files and switch launch profiles in Eclipse and Spring Tool Suite. Inspect each value and its source before you run or debug.</p>
-<h2>Install with Eclipse</h2>
-<p>Use Java 21 and a compatible Eclipse installation with JDT. When a stable version is available, open Help → Install New Software and paste this update site into Work with.</p>
+<h2>Install from Eclipse Marketplace</h2>
+<p class="market"><a href="https://marketplace.eclipse.org/marketplace-client-intro?mpc_install=7589461"><img src="https://marketplace.eclipse.org/modules/custom/eclipsefdn/eclipsefdn_marketplace/images/btn-install.svg" width="81" height="36" alt="Drag to Eclipse to install EnvSync"></a>
+<a href="https://marketplace.eclipse.org/content/envsync-eclipse">EnvSync for Eclipse on Marketplace</a></p>
+<p>Use Java 21 and Eclipse with JDT or Spring Tool Suite. Open <strong>Help → Eclipse Marketplace</strong>, search for EnvSync and choose Install. You can also drag the Install button into a running IDE with Marketplace Client.</p>
+<p>Version 1.0.0 is unsigned. <a href="https://github.com/shubhampatel9395/envsync/blob/main/docs/installation.md#review-trust-prompts">Review the trust prompts</a> before installing. Restart when prompted.</p>
+<h2>Alternative update site</h2>
+<p>Without Marketplace Client, open Help → Install New Software and paste this address into Work with.</p>
 <code>https://shubhampatel9395.github.io/envsync/update/</code>
 <p>Choose EnvSync for Eclipse, check the publisher and trust information, then restart. Review saved launch entries before sharing a project. Values are visible.</p>
 <h2>Trace a value to its source</h2>
