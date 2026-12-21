@@ -4,6 +4,15 @@
 
 Use Eclipse 2024-09 or later with Java Development Tools (JDT), or a compatible Spring Tool Suite (STS) installation. Run the IDE on Java 21. For a trial, use a separate IDE installation and a disposable workspace. Back up project files and launch configurations before upgrading.
 
+## Install from Eclipse Marketplace
+
+1. In Eclipse or STS, open **Help → Eclipse Marketplace** and search for `EnvSync`.
+2. Find [EnvSync for Eclipse](https://marketplace.eclipse.org/content/envsync-eclipse) by Shubham Patel. Choose **Install** and confirm the EnvSync feature.
+3. Review the license and [trust prompts](#review-trust-prompts). Version 1.0.0 is unsigned. Continue only if you trust the source and your organization permits it.
+4. Restart the IDE and [confirm the installation](#confirm-the-installation).
+
+If the Marketplace menu is missing, use one of the alternatives below.
+
 ## Choose a source
 
 - **Update site** — Paste `https://shubhampatel9395.github.io/envsync/update/` into the IDE. This address stays the same across releases.
@@ -42,7 +51,7 @@ shasum -a 256 -c envsync-p2-repo-1.0.0.zip.sha256
 
 Expect `SHA-256 verified` in PowerShell or `OK` beside the ZIP name on Linux and macOS. If verification fails, stop. A match confirms that the ZIP agrees with the checksum file. It cannot establish who produced the files. Confirm the release source and compare against an independently trusted digest when available.
 
-## Install in the IDE
+## Install from an update site or archive
 
 1. Open **Help → Install New Software… → Add…** and name the source **EnvSync**.
 2. For a local or release ZIP, choose **Archive…** and select the unopened ZIP. For the update site, paste the address into **Location**. Confirm and wait for the list to load.

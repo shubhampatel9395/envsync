@@ -2,11 +2,11 @@
 
 ## Available now
 
-[EnvSync 1.0.0](CHANGELOG.md) is available through the [Eclipse update site and release ZIP](docs/installation.md). The release is unsigned. Manual checks covered plain Eclipse, Java launches in Spring Tool Suite and Spring Boot functionality.
+[EnvSync 1.0.0](CHANGELOG.md) is available through the [Eclipse Marketplace](https://marketplace.eclipse.org/content/envsync-eclipse), the [update site and release ZIP](docs/installation.md). The release is unsigned. Manual checks covered plain Eclipse, Java launches in Spring Tool Suite and Spring Boot functionality.
 
 ## Next steps
 
-Prepare the Eclipse Marketplace listing and verify installation through the Marketplace client after publication. Track Dashboard restarts and upgrades separately from fresh installations.
+Track installation feedback from Marketplace users. Verify Dashboard restarts and upgrades separately from fresh installations.
 
 ## Maintenance
 
